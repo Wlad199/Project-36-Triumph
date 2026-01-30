@@ -1,0 +1,119 @@
+.popup {
+
+	&__wrapper {}
+
+	&__body {
+		display: flex;
+	}
+
+	&__close {}
+
+	&__image {
+		position: relative;
+		flex: 0 0 360px;
+		padding: 20px;
+		display: flex;
+		flex-direction: column;
+
+		@media (max-width: 767px) {
+			display: none;
+		}
+
+		img {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			z-index: -1;
+		}
+	}
+
+	&__form {
+		@media (min-width: 400px) {
+			margin: 0 30px;
+		}
+	}
+}
+
+.image-popup__text {
+	margin-top: auto;
+	line-height: 130%;
+
+	a {
+		transition: all 0.2s ease 0s;
+	}
+
+	a:hover {
+		color: #f76d38;
+	}
+}
+
+.form-popup {
+	&__title {
+		@include adaptiveValue("padding-top", 50, 30);
+		@include adaptiveValue("padding-bottom", 50, 30);
+	}
+
+	&__form {
+
+		input,
+		textarea {
+			display: block;
+			margin-bottom: 22px;
+			height: 40px;
+			padding: 0 10px;
+			width: 100%;
+			background-color: inherit;
+			border: #969696 2px solid;
+			color: #fff;
+			outline: none;
+
+			@media (max-width: 400px) {
+				margin-bottom: 15px;
+			}
+
+			&._form-focus {
+				border: #fff 2px solid;
+			}
+		}
+
+		::placeholder {
+			color: #969696;
+		}
+
+		textarea {
+			height: 80px;
+		}
+	}
+
+	&__name {}
+
+	&__tel {}
+
+	&__email {}
+
+	&__comment {}
+
+	&__checkbox {}
+
+	&__button {
+		margin-top: 40px;
+		@include adaptiveValue("margin-top", 40, 20);
+		@include adaptiveValue("margin-bottom", 50, 30);
+	}
+
+	&__agree {
+		display: flex;
+		gap: 10px;
+		user-select: none;
+
+		input {
+			width: 20px;
+			height: 20px;
+			margin-top: 1px;
+		}
+
+	}
+}

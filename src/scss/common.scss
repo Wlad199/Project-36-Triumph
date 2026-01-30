@@ -1,0 +1,35 @@
+.text {
+	@include adaptiveValue("font-size", 24, 18);
+	font-weight: 500;
+	line-height: 120%;
+}
+
+.button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #fff;
+	height: 50px;
+	width: 250px;
+	color: #000;
+	text-align: center;
+	border-radius: 50px;
+	cursor: pointer;
+	font-size: 20px;
+	z-index: 1;
+	transition: all 0.2s ease 0s;
+
+	@media (max-width: 350px) {
+		width: 100%;
+	}
+
+	&:hover {
+		background-color: #f76d38;
+	}
+}
+
+.title {
+	@include adaptiveValue("font-size", 42, 30);
+	font-weight: 700;
+	text-align: center;
+}

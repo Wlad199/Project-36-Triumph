@@ -1,0 +1,254 @@
+// Burger (**==MW==**) ====================================================================================================//
+
+// Запрещаем скролл основного контента при открытом бургере
+body._lock {
+	overflow: hidden;
+}
+
+// Прячем бургер на больших экранах
+.menu__icon {
+	display: none;
+}
+
+@media (max-width: $mobile) {
+	.menu__icon {
+		display: block;
+		position: relative;
+		width: rem(30);
+		height: rem(18);
+		cursor: pointer;
+		z-index: 5;
+
+		// Три полоски
+		span,
+		&::before,
+		&::after {
+			content: "";
+			transition: all 0.3s ease 0s;
+			right: 0;
+			position: absolute;
+			width: 100%;
+			height: rem(2); //10%
+			background-color: #fff;
+		}
+
+		&::before {
+			top: 0;
+		}
+
+		&::after {
+			bottom: 0;
+		}
+
+		span {
+			top: calc(50% - rem(1)); //transform: scale(1) translate(0px -50%);
+		}
+	}
+
+	.menu__icon._active {
+		span {
+			width: 0;
+		}
+
+		&::before,
+		&::after {}
+
+		&::before {
+			top: calc(50% - rem(1));
+			transform: rotate(-45deg);
+		}
+
+		&::after {
+			bottom: calc(50% - rem(1));
+			transform: rotate(45deg);
+		}
+	}
+
+	.menu__body {
+		position: fixed;
+		top: 0;
+		left: -100%;
+		width: 100%;
+		height: 100%;
+		background-color: #181715;
+		padding: 100px 30px 30px 30px;
+		transition: left 0.3s ease 0s;
+		overflow: auto; // Добавляем скролл
+
+		// Рисуем шапку
+		&::before {
+			content: '';
+			position: fixed;
+			width: 100%;
+			top: 0;
+			left: 0;
+			height: 70px; // Высота шапки
+			background-color: #3c3c3c;
+			z-index: 2;
+		}
+	}
+
+	// Выезд меню-бургера при нажатии на бургер
+	.menu__body._active {
+		left: 0;
+	}
+}
+
+// Header ====================================================================================================//
+
+.header {
+	padding-top: 30px;
+	//padding-bottom: 30px;
+	position: relative;
+
+	&__image {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 100%;
+		width: 100%;
+		object-fit: cover;
+		z-index: -1;
+	}
+
+	&__decore {
+		@media (max-width: 768px) {
+			display: none;
+		}
+
+		position: absolute;
+		bottom: -60px;
+		left: 0;
+		height: 226px;
+		width: 100%;
+	}
+
+	@media (max-width: 767px) {
+		padding-top: 15px;
+		padding-bottom: 15px;
+		background-color: rgba($color: #000000, $alpha: 0.2);
+	}
+
+	&__container {}
+
+	&__menu {
+
+		@media (max-width: 767px) {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+		}
+	}
+
+	&__logo {
+		font-size: 55px;
+		font-weight: 700;
+		line-height: 100%;
+		position: relative;
+		z-index: 3;
+
+		@media (max-width: 1200px) {
+			font-size: 40px;
+		}
+
+		@media (max-width: 767px) {
+			font-size: 35px;
+			font-weight: 500;
+		}
+	}
+}
+
+.menu {
+	&__icon {}
+
+	&__body {
+		@media (min-width: 767px) {
+			display: flex;
+			gap: 15px;
+			align-items: center;
+			justify-content: space-between;
+			position: relative;
+		}
+
+		z-index: 2;
+
+	}
+
+	&__list {
+		@media (min-width: 767px) {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			align-items: center;
+			gap: 10px;
+			font-size: 18px;
+		}
+
+		font-size: 28px;
+		line-height: 100%;
+
+
+		li {
+			transition: all 0.2s ease 0s;
+		}
+
+		@media (max-width: 767px) {
+			li {
+				margin-bottom: 15px;
+			}
+		}
+
+		li:hover {
+			color: #f76d38;
+		}
+	}
+
+	&__contacts {
+		font-size: 16px;
+
+		@media (max-width: 767px) {
+			font-size: 24px;
+
+			p:first-child {
+				margin-top: 30px;
+			}
+		}
+
+		p {
+			transition: all 0.2s ease 0s;
+		}
+
+		p:not(:last-child) {
+			margin-bottom: 15px;
+		}
+
+
+		p:hover {
+			color: #f76d38;
+		}
+	}
+}
+
+.main-header {
+	position: relative;
+	//z-index: 1;
+	@include adaptiveValue("margin-top", 50, 30);
+
+	&__title {
+		@include adaptiveValue("font-size", 52, 26);
+		font-weight: 700;
+		max-width: 590px;
+		@include adaptiveValue("margin-bottom", 30, 20);
+	}
+
+	&__text {
+		max-width: 490px;
+		@include adaptiveValue("margin-bottom", 65, 30);
+	}
+
+	&__button {
+		@include adaptiveValue("margin-bottom", 120, 30);
+		position: relative;
+		z-index: 1;
+	}
+}
